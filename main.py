@@ -9,6 +9,11 @@ import os
 
 LINE = "Toaster, 2026: a slotted metal box that browned bread on a dial numbered one to six, a scale no household ever agreed on, and which produced, at setting three, one side pale and one side burnt."
 
+# The sealed gate accepts 1-280 UTF-8 characters; refuse to write an entry
+# that would fail it, instead of shipping a silent invalid file.
+assert 1 <= len(LINE.encode("utf-8")) <= 280, "entry outside the 1-280 char gate"
+assert LINE.count(".") == 1, "entry must be exactly one sentence"
+
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
